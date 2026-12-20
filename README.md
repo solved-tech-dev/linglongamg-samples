@@ -10,8 +10,21 @@ LinglongAMG_sample/
 |-- Makefile
 |-- README.md
 |-- spe10.cbd                  # 1,094,421 rows and 7,478,141 nonzeros
-`-- linglongamg_config.json
+|-- linglongamg_config.json
+|-- run.sh                     # One-command build & run script
+`-- docs/linglongamg-user-manual.pdf
 ```
+
+## Quickstart
+
+```bash
+chmod +x ./run.sh
+./run.sh                         # Auto-detect PLATFORM & AMG_ROOT, build, and run spe10.cbd
+./run.sh -A ./my.cbd -c ./my.json
+./run.sh --check-input
+```
+
+Set `PLATFORM=CUDA|HIP|MUSA|HCR|SYCL|OPENCL` or `AMG_ROOT=/path/to/LinglongAMG` if auto-detection needs to be overridden.
 
 This package does not include shared libraries, license files, or AMG kernel source code. The main test program is compiled with a C compiler. The runtime adapter is compiled separately with a C++ compiler (SYCL provides a C++ API), then linked against the existing `liblinglongamg.so` for the selected platform. Do not compile the main program as C++.
 
